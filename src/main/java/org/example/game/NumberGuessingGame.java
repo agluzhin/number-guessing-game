@@ -1,14 +1,10 @@
 package org.example.game;
 
-import java.sql.SQLOutput;
 import java.util.Random;
-import org.example.game.UserInputManager;
+import java.util.Scanner;
 import org.example.game.interfaces.Game;
-import org.example.game.enums.Status;
 
 public class NumberGuessingGame implements Game {
-    private static Status gameStatus;
-
     private static String userName;
     private static int attemptAmount;
     private static int rangeFromNumber;
@@ -23,8 +19,7 @@ public class NumberGuessingGame implements Game {
         hiddenNumber = getRandomNumber();
     }
 
-    public NumberGuessingGame(String name, int attempts, int fromNumber, int toNumber) {
-        userName = name;
+    public NumberGuessingGame(int attempts, int fromNumber, int toNumber) {
         attemptAmount = attempts;
         rangeFromNumber = fromNumber;
         rangeToNumber = toNumber;
@@ -37,15 +32,12 @@ public class NumberGuessingGame implements Game {
     }
 
 
-    public void start(UserInputManager userInputManager) {
-        gameStatus = Status.STARTED;
-
-        while (gameStatus == Status.STARTED) {
-
+    @Override
+    public void play(Scanner sc) {
+        while (true) {
             if (attemptAmount > 0) {
                 System.out.println("\nВведи свое число: ");
-                int userNumber = userInputManager.sc.nextInt();
-
+                int userNumber = sc.nextInt();
                 if (userNumber > hiddenNumber) {
                     System.out.println("\nЗагаданное число - меньше.");
                     attemptAmount--;
@@ -63,26 +55,14 @@ public class NumberGuessingGame implements Game {
                             """,
                             userName, hiddenNumber, attemptAmount
                     );
-                    gameStatus = Status.ENDED;
                     break;
                 }
             } else {
                 System.out.printf(
-                        "\nТы не угадал число... Было загадано - %d", hiddenNumber
+                        "\nТы не угадал число... Было загадано - %d.\n", hiddenNumber
                 );
-                gameStatus = Status.ENDED;
                 break;
             }
         }
-    }
-
-    public void end() {
-        gameStatus = Status.ENDED;
-    }
-
-    public void setUp() {
-        System.out.println(
-                "h"
-        );
     }
 }

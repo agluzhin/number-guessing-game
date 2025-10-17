@@ -1,7 +1,7 @@
 package org.example.game.interfaces;
 
+import java.util.Scanner;
+
 public interface Game {
-    static void start() {};
-    static void end() {};
-    static void setUp() {};
+    void play(Scanner sc);
 }
